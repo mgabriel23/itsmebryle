@@ -18,6 +18,7 @@
     let glideTarget = 0;
     let lastWheel = 0;
     let touchStartY = null;
+    let touchStartX = 0;
 
     // Stops are measured on demand, so rotation and font loading need no listeners.
     function getStops() {
@@ -56,7 +57,11 @@
         const tick = (now) => {
             const t = Math.min(1, Math.max(0, (now - glideStart) / STEP_MS));
             const eased = 1 - (1 - t) ** 3;
-            window.scrollTo({ top: from + (target - from) * eased, behavior: 'instant' });
+            window.scrollTo({
+                top: Math.round(from + (target - from) * eased),
+                behavior: 'instant',
+            });
+            window.dispatchEvent(new Event('glideframe'));
             frame = t < 1 ? requestAnimationFrame(tick) : 0;
         };
         frame = requestAnimationFrame(tick);
@@ -96,6 +101,7 @@
         (event) => {
             touchStartY =
                 event.touches.length === 1 && !isZoomed() ? event.touches[0].clientY : null;
+            touchStartX = event.touches[0]?.clientX ?? 0;
         },
         { passive: true }
     );
@@ -115,6 +121,8 @@
             if (touchStartY === null) return;
             const distance = touchStartY - event.changedTouches[0].clientY;
             touchStartY = null;
+            if (Math.abs(event.changedTouches[0].clientX - touchStartX) > Math.abs(distance))
+                return;
             if (Math.abs(distance) >= MIN_SWIPE_PX) step(Math.sign(distance));
         },
         { passive: true }

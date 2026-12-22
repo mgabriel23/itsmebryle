@@ -554,3 +554,162 @@ a {
         animation: none;
     }
 }
+
+/* Project ring */
+.project-menu ul {
+    list-style: none;
+}
+.project-menu {
+    visibility: hidden;
+    transition: visibility var(--dur-slow);
+}
+.project-menu li {
+    position: fixed;
+    z-index: var(--z-dropdown);
+    translate: -50% calc(var(--control-xl) / -2);
+    opacity: 0;
+    scale: 0.6;
+    transition:
+        opacity var(--dur-slow) var(--ease-out),
+        scale var(--dur-slow) var(--ease-spring);
+}
+.project-menu.is-open {
+    visibility: visible;
+}
+.project-menu.is-open li {
+    opacity: 1;
+    scale: 1;
+    transition-delay: var(--delay);
+}
+.project {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    border-radius: var(--radius-md);
+}
+.project-badge {
+    display: grid;
+    place-items: center;
+    width: var(--control-xl);
+    height: var(--control-xl);
+    overflow: hidden;
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    color: var(--color-accent);
+    font-weight: 800;
+    transition:
+        translate var(--dur-normal) var(--ease-out),
+        box-shadow var(--dur-normal);
+}
+.project-badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.project-name {
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-full);
+    background: var(--color-bg);
+    font: 500 var(--type-label) var(--font-mono);
+    color: var(--color-ink-soft);
+}
+a.project:hover .project-badge,
+a.project:focus-visible .project-badge {
+    translate: 0 calc(-1 * var(--space-1));
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-accent);
+}
+span.project {
+    opacity: 0.6;
+}
+.projects-open .bubble {
+    visibility: hidden;
+}
+
+/* Back to top, bottom left so it never covers the portrait */
+.to-top {
+    position: fixed;
+    left: calc(var(--shell-gutter) + var(--safe-left));
+    bottom: calc(var(--space-5) + var(--safe-bottom));
+    z-index: var(--z-sticky);
+    display: grid;
+    place-items: center;
+    width: var(--control-xl);
+    height: var(--control-xl);
+    border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-md);
+    color: var(--color-ink);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 var(--space-3);
+    transition:
+        opacity var(--dur-slow),
+        visibility var(--dur-slow),
+        translate var(--dur-slow) var(--ease-out);
+}
+.to-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    translate: 0;
+}
+.to-top svg {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 899.98px) {
+    /* Room for the ring under the contact details */
+    #contact .stage {
+        padding-bottom: calc(15rem + var(--safe-bottom));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .project-menu,
+    .project-menu li,
+    .project-badge,
+    .to-top {
+        transition: none !important;
+    }
+}
+
+/* Swipe surface behind the project wheel */
+.project-zone {
+    position: fixed;
+    z-index: var(--z-base);
+    touch-action: none;
+    cursor: grab;
+}
+.project-menu li {
+    z-index: var(--z-dropdown);
+}
+.project {
+    user-select: none;
+    touch-action: none;
+}
+html {
+    overscroll-behavior-y: none;
+}
+
+/* Logo-only wheel on small screens. Names stay available to screen readers. */
+@media (max-width: 899.98px) {
+    .project-name {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}

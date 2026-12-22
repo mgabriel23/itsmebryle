@@ -22,6 +22,8 @@
         <script src="./script.js" defer></script>
         <script src="./greeting.js" defer></script>
         <script src="./scroll-control.js" defer></script>
+        <script src="./projects.js" defer></script>
+        <script src="./back-to-top.js" defer></script>
     </head>
     <body>
         <header class="intro-phase" id="intro">
@@ -116,7 +118,7 @@
                         <div class="job-deck">
                             <article class="job" data-reveal>
                                 <div class="logo" aria-hidden="true">
-                                    <span>BPI</span><img src="logos/bpi-ms.png" alt="" />
+                                    <span>BPI</span><img src="logos/bpims.png" alt="" />
                                 </div>
                                 <div class="job-info">
                                     <p class="label">Aug 2024 – Jun 2026</p>
@@ -131,7 +133,7 @@
                             </article>
                             <article class="job" data-reveal>
                                 <div class="logo" aria-hidden="true">
-                                    <span>GRC</span><img src="logos/grc.png" alt="" />
+                                    <span>GRC</span><img src="logos/grc.jpg" alt="" />
                                 </div>
                                 <div class="job-info">
                                     <p class="label">Jun 2024 – May 2026</p>
@@ -145,7 +147,7 @@
                             </article>
                             <article class="job" data-reveal>
                                 <div class="logo" aria-hidden="true">
-                                    <span>AIC</span><img src="logos/alliedbankers.png" alt="" />
+                                    <span>AIC</span><img src="logos/abic.png" alt="" />
                                 </div>
                                 <div class="job-info">
                                     <p class="label">Jun 2019 – Apr 2024</p>
@@ -242,5 +244,11 @@
             <a class="label" href="#skills">Skills</a>
             <a class="label" href="#contact">Contact</a>
         </nav>
+
+        <nav class="project-menu" id="projectMenu" aria-label="Projects"><ul></ul></nav>
+
+        <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
+        </button>
     </body>
 </html>

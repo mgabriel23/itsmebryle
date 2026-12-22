@@ -51,6 +51,7 @@
     let tiles = [];
     let drawnProgress = -1;
     let frameRequested = false;
+    let renderFrame = 0;
     let lastMessage = '';
     let bubbleTimer = 0;
 
@@ -183,10 +184,11 @@
             else dot.removeAttribute('aria-current');
         });
 
-        inner.style.transform = `translateY(calc(var(--reveal-distance) * ${1 - enter} - ${shift}px))`;
+        inner.style.transform = `translateY(${-Math.round(shift)}px)`;
     }
 
     function render() {
+        cancelAnimationFrame(renderFrame);
         frameRequested = false;
         const viewport = window.innerHeight;
         const assembleDistance = Math.max(1, (intro.offsetHeight - viewport) * 0.75);
@@ -208,12 +210,13 @@
             if (i === active) link.setAttribute('aria-current', 'true');
             else link.removeAttribute('aria-current');
         });
+        window.dispatchEvent(new Event('chaptersrendered'));
     }
 
     function requestRender() {
         if (frameRequested) return;
         frameRequested = true;
-        requestAnimationFrame(render);
+        renderFrame = requestAnimationFrame(render);
     }
 
     // Dots exist only in animated mode; otherwise every role is already visible.
@@ -267,6 +270,7 @@
 
     motionQuery.addEventListener('change', () => window.location.reload());
     window.addEventListener('scroll', requestRender, { passive: true });
+    window.addEventListener('glideframe', render);
     window.addEventListener('resize', requestRender, { passive: true });
     document.fonts?.ready.then(requestRender);
     requestRender();

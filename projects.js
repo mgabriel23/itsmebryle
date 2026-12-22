@@ -1,0 +1,183 @@
+/* File: projects.js */
+(() => {
+    'use strict';
+
+    /* Add a project here and its button appears automatically.
+       logo: image path. Initials show until the file exists.
+       url:  public https link. Leave empty to show the button as not yet linked. */
+    const PROJECTS = [
+        { name: 'Sense', initials: 'S', logo: 'logos/sense.png', url: '' },
+        { name: 'Humanity', initials: 'H', logo: 'logos/humanity.png', url: '' },
+        { name: 'YukoNa', initials: 'Y', logo: 'logos/yukona.png', url: '' },
+        { name: '3290', initials: '32', logo: 'logos/3290.webp', url: '' },
+        { name: 'resum.io', initials: 'R', logo: 'logos/resum.io.png', url: '' },
+    ];
+
+    const MAX_VISIBLE = 4;
+    const DRAG_THRESHOLD_PX = 8;
+    const SNAP_MS = 300;
+    const MAX_STEP_DEG = 45;
+    const MIN_END_DEG = 40;
+    const GAP_PX = 16;
+    const SHOWN_OPACITY = 0.9;
+    const STAGGER_MS = 70;
+
+    const menu = document.getElementById('projectMenu');
+    const portrait = document.getElementById('portrait');
+    if (!menu || !portrait) return;
+
+    function createButton(project, index) {
+        const linked = /^https:\/\//.test(project.url);
+        const item = document.createElement('li');
+        const button = document.createElement(linked ? 'a' : 'span');
+        button.className = 'project';
+        if (linked) {
+            button.href = project.url;
+            button.target = '_blank';
+            button.rel = 'noopener noreferrer';
+        }
+        item.style.setProperty('--delay', `${index * STAGGER_MS}ms`);
+
+        const badge = document.createElement('span');
+        badge.className = 'project-badge';
+        badge.textContent = project.initials;
+        const logo = new Image();
+        logo.alt = '';
+        logo.addEventListener('load', () => badge.replaceChildren(logo));
+        logo.src = project.logo;
+
+        const name = document.createElement('span');
+        name.className = 'project-name';
+        name.textContent = project.name;
+
+        button.append(badge, name);
+        item.append(button);
+        return item;
+    }
+
+    const items = PROJECTS.map(createButton);
+    menu.querySelector('ul').append(...items);
+
+    const zone = document.createElement('div');
+    zone.className = 'project-zone';
+    menu.prepend(zone);
+
+    let offset = 0; // rotation, measured in buttons
+    let arc = null;
+    let drag = null;
+    let snapFrame = 0;
+    let dragged = false;
+
+    const clamp = (value) => Math.min(1, Math.max(0, value));
+
+    // Positions the buttons on the arc; those past either end fade out and wrap around.
+    function paint() {
+        if (!arc) return;
+        const total = items.length;
+        const half = (arc.visible - 1) / 2;
+        items.forEach((item, i) => {
+            const raw = i - offset - half;
+            const rel = raw - total * Math.floor((raw + total / 2) / total);
+            const angle = ((arc.middle - rel * arc.step) * Math.PI) / 180;
+            const opacity = clamp((half + 0.7 - Math.abs(rel)) / 0.7);
+            item.style.left = `${arc.x + arc.radius * Math.cos(angle)}px`;
+            item.style.top = `${arc.y - arc.radius * Math.sin(angle)}px`;
+            item.firstElementChild.style.opacity = opacity;
+            item.firstElementChild.style.pointerEvents = opacity > 0.5 ? '' : 'none';
+        });
+    }
+
+    function layout() {
+        const box = portrait.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const size = items[0]?.querySelector('.project-badge').offsetWidth ?? 0;
+        if (!size) return;
+        const radius = box.width / 2 + size;
+        const spaceRight = document.documentElement.clientWidth - x - size / 2 - GAP_PX / 2;
+        const cosine = Math.min(1, Math.max(-1, spaceRight / radius));
+        const end = Math.max(MIN_END_DEG, (Math.acos(cosine) * 180) / Math.PI);
+        const span = 180 - end;
+        const fits = Math.floor((radius * span * Math.PI) / 180 / (size + GAP_PX)) + 1;
+        const visible = Math.min(fits, MAX_VISIBLE, items.length);
+        const step = visible > 1 ? Math.min(MAX_STEP_DEG, span / (visible - 1)) : 0;
+
+        arc = { x, y: box.top + box.height * 0.45, radius, visible, step, middle: (180 + end) / 2 };
+        Object.assign(zone.style, {
+            left: `${x - radius - size}px`,
+            top: `${arc.y - radius - size}px`,
+            width: `${2 * (radius + size)}px`,
+            height: `${radius + size}px`,
+        });
+        paint();
+    }
+
+    function rotateTo(target) {
+        cancelAnimationFrame(snapFrame);
+        const from = offset;
+        const start = performance.now();
+        const tick = (now) => {
+            const t = clamp((now - start) / SNAP_MS);
+            offset = from + (target - from) * (1 - (1 - t) ** 3);
+            paint();
+            if (t < 1) snapFrame = requestAnimationFrame(tick);
+        };
+        snapFrame = requestAnimationFrame(tick);
+    }
+
+    menu.addEventListener('pointerdown', (event) => {
+        cancelAnimationFrame(snapFrame);
+        dragged = false;
+        drag = { x: event.clientX, from: offset };
+    });
+    window.addEventListener('pointermove', (event) => {
+        if (!drag || !arc) return;
+        const distance = event.clientX - drag.x;
+        if (Math.abs(distance) > DRAG_THRESHOLD_PX) dragged = true;
+        if (!dragged) return;
+        const stepPx = (arc.radius * arc.step * Math.PI) / 180 || 1;
+        offset = drag.from - distance / stepPx;
+        paint();
+    });
+    const release = () => {
+        if (!drag) return;
+        drag = null;
+        rotateTo(Math.round(offset));
+    };
+    window.addEventListener('pointerup', release);
+    window.addEventListener('pointercancel', release);
+
+    // A swipe that ends on a button must not open its link.
+    menu.addEventListener(
+        'click',
+        (event) => {
+            if (dragged) event.preventDefault();
+        },
+        true
+    );
+    menu.addEventListener('dragstart', (event) => event.preventDefault());
+    menu.addEventListener('keydown', ({ key }) => {
+        if (key === 'ArrowLeft') rotateTo(Math.round(offset) - 1);
+        if (key === 'ArrowRight') rotateTo(Math.round(offset) + 1);
+    });
+    menu.addEventListener('focusin', ({ target }) => {
+        const index = items.findIndex((item) => item.contains(target));
+        if (index >= 0 && target.matches(':focus-visible')) rotateTo(index - 1);
+    });
+
+    // Opens as soon as the last contact detail (the phone number) is on screen.
+    const phone = [...document.querySelectorAll('#contact [data-reveal]')].pop();
+
+    function update() {
+        if (!phone) return;
+        const { top, bottom } = phone.getBoundingClientRect();
+        const revealed = Number(phone.style.opacity || 1) >= SHOWN_OPACITY;
+        const visible = revealed && bottom > 0 && top < window.innerHeight * 0.9;
+        if (visible) layout();
+        menu.classList.toggle('is-open', visible);
+        document.body.classList.toggle('projects-open', visible);
+    }
+
+    window.addEventListener('chaptersrendered', update);
+    window.addEventListener('resize', update, { passive: true });
+    window.addEventListener('load', update);
+})();
