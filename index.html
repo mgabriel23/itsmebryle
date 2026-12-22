@@ -34,7 +34,11 @@
         <main class="story" id="story">
             <div class="story-viewport" id="storyViewport">
                 <!-- 01 Background -->
-                <article class="panel" data-panel="0">
+                <article
+                    class="panel"
+                    data-panel="0"
+                    data-bubble="Let's start with a little background about me."
+                >
                     <div class="panel-inner">
                         <p class="panel-index">01 — Background</p>
                         <h2 class="panel-title">
@@ -58,7 +62,12 @@
                 </article>
 
                 <!-- 02 Experience -->
-                <article class="panel" data-panel="1">
+                <article
+                    class="panel"
+                    data-panel="1"
+                    data-image="Experience.png"
+                    data-bubble="Here's where my journey began."
+                >
                     <div class="panel-inner">
                         <p class="panel-index">02 — Experience</p>
                         <h2 class="panel-title">Where the work happened.</h2>
@@ -98,7 +107,12 @@
                 </article>
 
                 <!-- 03 Skills -->
-                <article class="panel" data-panel="2">
+                <article
+                    class="panel"
+                    data-panel="2"
+                    data-image="skills.png"
+                    data-bubble="The tools I trust day to day."
+                >
                     <div class="panel-inner">
                         <p class="panel-index">03 — Skills</p>
                         <h2 class="panel-title">Tools I rely on in production.</h2>
@@ -125,7 +139,12 @@
                 </article>
 
                 <!-- 04 Selected work -->
-                <article class="panel" data-panel="3">
+                <article
+                    class="panel"
+                    data-panel="3"
+                    data-image="bryle.webp"
+                    data-bubble="A few things I've built along the way."
+                >
                     <div class="panel-inner">
                         <p class="panel-index">04 — Selected work</p>
                         <h2 class="panel-title">Things I've shipped.</h2>
@@ -160,9 +179,7 @@
 
         <!-- ── Docked portrait ─────────────────────────────────── -->
         <div class="portrait-stage" id="portraitStage">
-            <div class="anime-bubble" id="animeBubble" role="status" aria-live="polite">
-                Hello—since you already have a sense of who I am, feel free to explore my work next.
-            </div>
+            <div class="anime-bubble" id="animeBubble" role="status" aria-live="polite"></div>
             <canvas
                 id="tetrisPortrait"
                 class="tetris-portrait"

@@ -29,12 +29,14 @@ body {
 /* ── Intro ────────────────────────────────────────────────── */
 .intro-phase {
     position: relative;
+    height: 240vh;
     height: 240dvh;
 }
 
 .intro {
     position: sticky;
     top: 0;
+    height: 100vh;
     height: 100dvh;
     width: 100%;
     display: flex;
@@ -157,6 +159,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: clamp(0.9rem, 2vh, 1.4rem);
+    padding-bottom: clamp(2rem, 6vh, 4rem);
 }
 
 .panel-index {
@@ -380,7 +383,7 @@ body {
 /* ── Responsive ───────────────────────────────────────────── */
 @media (min-width: 900px) {
     .story-viewport {
-        padding-right: calc(var(--gutter, 3rem) + 17rem);
+        padding-right: calc(var(--gutter, 3rem) + 20rem);
         padding-bottom: clamp(3rem, 8vh, 5rem);
     }
 }
