@@ -1,3 +1,4 @@
+/* File: tokens.css */
 /* =========================================================
    Design tokens — YukoNa / itsmebryle
    ---------------------------------------------------------
@@ -158,4 +159,32 @@
     --safe-right: env(safe-area-inset-right, 0px);
     --safe-bottom: env(safe-area-inset-bottom, 0px);
     --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Type and component roles: components use these, never raw sizes */
+:root {
+    --type-brand: clamp(2.5rem, 11vw, 6.25rem);
+    --type-title: var(--text-xl);
+    --type-subtitle: var(--text-md);
+    --type-body: var(--text-base);
+    --type-meta: var(--text-sm);
+    --type-label: var(--text-xs);
+
+    --tracking-brand: -0.04em;
+    --measure: 60ch;
+    --panel-width: 42rem;
+    --rule: 2px solid var(--color-accent-line);
+    --reveal-distance: var(--space-7);
+    --portrait-width: clamp(6.75rem, 22vw, 10.5rem);
+    --stage-top: calc(var(--topbar-height) + var(--safe-top));
+    --stage-bottom: calc(13rem + var(--safe-bottom));
+    --stage-end: 0rem;
+}
+
+@media (min-width: 900px) {
+    :root {
+        --portrait-width: clamp(10rem, 16vw, 14rem);
+        --stage-bottom: var(--space-8);
+        --stage-end: 17rem;
+    }
 }
