@@ -7,6 +7,7 @@
     const COLS = 10;
     const ROWS = 14;
     const GREETING = 'Hello!';
+    const BUBBLE_DURATION_MS = 3000;
 
     const root = document.documentElement;
     const intro = document.getElementById('intro');
@@ -22,17 +23,40 @@
         stage: el.querySelector('.stage'),
         inner: el.querySelector('.chapter-inner'),
         items: [...el.querySelectorAll('[data-reveal]')],
+        isDeck: Boolean(el.querySelector('.job-deck')),
+        position: 0,
+        dots: [],
     }));
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const animated = !motionQuery.matches;
     const clamp = (value) => Math.min(1, Math.max(0, value));
     const ease = (t) => 1 - (1 - t) ** 3;
+    // Each step waits, moves, then rests, so one small scroll never skips ahead.
+    const STEP_DELAY = 0.3;
+    const STEP_MOVE = 0.55;
+    const DECK_DELAY = 0.2;
+    const DECK_MOVE = 0.75;
+    const DECK_DAMPING = 0.08;
+    const easeInOut = (t) => t * t * (3 - 2 * t);
 
     const image = new Image();
     let tiles = [];
     let drawnProgress = -1;
     let frameRequested = false;
+    let lastMessage = '';
+    let bubbleTimer = 0;
+
+    // Shows each new message briefly so it never sits over the reading area.
+    function announce(message) {
+        if (message === lastMessage) return;
+        lastMessage = message;
+        clearTimeout(bubbleTimer);
+        bubble.classList.toggle('is-visible', Boolean(message));
+        if (!message) return;
+        bubble.textContent = message;
+        bubbleTimer = setTimeout(() => bubble.classList.remove('is-visible'), BUBBLE_DURATION_MS);
+    }
 
     function decodeBrand() {
         const target = brand.textContent.trim();
@@ -97,30 +121,62 @@
         ctx.globalAlpha = 1;
     }
 
-    // Reveals a chapter's items in order and returns the item currently in focus.
-    function revealChapter({ el, stage, inner, items }) {
+    // Fades the whole chapter in and out, and reveals its items in order.
+    function revealChapter(chapter) {
+        const { el, stage, inner, items, isDeck, dots } = chapter;
+        const viewport = window.innerHeight;
+        const { top, bottom } = el.getBoundingClientRect();
+        const enter = ease(clamp((viewport - top) / (viewport * 0.7)));
+        const leave = clamp((bottom - viewport * 0.3) / (viewport * 0.6));
+        stage.style.opacity = Math.min(enter, leave);
         const travel = el.offsetHeight - stage.offsetHeight;
-        // The final 25% of travel is a reading pause before the chapter leaves.
-        const position = clamp(-el.getBoundingClientRect().top / (travel * 0.75)) * items.length;
+        // The final 15% of travel is a reading pause before the chapter leaves.
+        const target = clamp(-top / (travel * 0.85)) * items.length;
+        let position = target;
+        if (isDeck) {
+            // Glide toward the scroll position so wheel notches do not cause jumps.
+            chapter.position += (target - chapter.position) * DECK_DAMPING;
+            if (Math.abs(target - chapter.position) < 0.001) chapter.position = target;
+            else requestRender();
+            position = chapter.position;
+        }
         const style = getComputedStyle(stage);
         const room =
             stage.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
         let shift = 0;
-        let current = null;
+
+        const progress = items.map((_, i) =>
+            isDeck
+                ? easeInOut(clamp((position - i - DECK_DELAY) / DECK_MOVE))
+                : ease(clamp((position - i - STEP_DELAY) / STEP_MOVE))
+        );
 
         items.forEach((item, i) => {
-            const t = ease(clamp(position - i));
-            item.style.opacity = t;
-            item.style.transform = `translateY(calc(var(--reveal-distance) * ${1 - t}))`;
-            if (t === 0) return;
-            current = item;
+            const t = progress[i];
+            if (isDeck) {
+                // A role leaves to the left exactly as the next arrives from the right.
+                const exit = progress[i + 1] ?? 0;
+                // Fade out before fading in, so two roles never overlap.
+                item.style.opacity = clamp(2 * t - 1) * clamp(1 - 2 * exit);
+                item.style.transform = `translateX(${(1 - t - exit) * 60}vw)`;
+                if (t === 0) return;
+            } else {
+                item.style.opacity = t;
+                item.style.transform = `translateY(calc(var(--reveal-distance) * ${1 - t}))`;
+                if (t === 0) return;
+            }
             // On short screens, lift the column so the newest item stays in view.
             const needed = Math.max(0, item.offsetTop + item.offsetHeight - room);
             shift += Math.max(0, needed - shift) * t;
         });
 
-        inner.style.transform = `translateY(${-shift}px)`;
-        return current;
+        const activeDot = Math.max(0, progress.filter((t) => t >= 0.5).length - 1);
+        dots.forEach((dot, i) => {
+            if (i === activeDot) dot.setAttribute('aria-current', 'step');
+            else dot.removeAttribute('aria-current');
+        });
+
+        inner.style.transform = `translateY(calc(var(--reveal-distance) * ${1 - enter} - ${shift}px))`;
     }
 
     function render() {
@@ -131,21 +187,15 @@
         drawPortrait(introProgress);
 
         let active = -1;
-        let focused = null;
         chapters.forEach((chapter, i) => {
-            const item = animated ? revealChapter(chapter) : null;
+            if (animated) revealChapter(chapter);
             if (chapter.el.getBoundingClientRect().top <= viewport * 0.4) {
                 active = i;
-                focused = item;
             }
         });
 
-        let message = introProgress >= 1 ? GREETING : '';
-        if (active >= 0) message = focused?.dataset.bubble ?? chapters[active].el.dataset.bubble;
-
-        // Writing only on change stops screen readers repeating the message.
-        if (message && bubble.textContent !== message) bubble.textContent = message;
-        bubble.classList.toggle('is-visible', Boolean(message));
+        const greeting = introProgress >= 1 ? GREETING : '';
+        announce(active >= 0 ? chapters[active].el.dataset.bubble : greeting);
         nav.classList.toggle('is-visible', active >= 0);
         navLinks.forEach((link, i) => {
             if (i === active) link.setAttribute('aria-current', 'true');
@@ -159,8 +209,32 @@
         requestAnimationFrame(render);
     }
 
+    // Dots exist only in animated mode; otherwise every role is already visible.
+    function buildDots(chapter) {
+        const group = document.createElement('div');
+        group.className = 'dots';
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', 'Choose a role');
+        chapter.dots = chapter.items.map((_, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot';
+            dot.setAttribute('aria-label', `Role ${i + 1} of ${chapter.items.length}`);
+            dot.addEventListener('click', () => {
+                const { el, stage, items } = chapter;
+                const travel = el.offsetHeight - stage.offsetHeight;
+                const top = el.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo({ top: top + ((i + 0.98) / items.length) * travel * 0.85 });
+            });
+            group.append(dot);
+            return dot;
+        });
+        chapter.inner.querySelector('.job-deck').before(group);
+    }
+
     if (animated) {
         root.classList.add('motion');
+        chapters.filter((chapter) => chapter.isDeck).forEach(buildDots);
         chapters.forEach(({ el, items }) => el.style.setProperty('--steps', items.length));
         decodeBrand();
 

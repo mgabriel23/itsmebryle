@@ -128,7 +128,13 @@ a {
 
 /* Scroll-driven mode: the stage pins while its content reveals */
 .motion .chapter {
-    height: calc(160dvh + var(--steps) * 40dvh);
+    height: calc(160dvh + var(--steps) * var(--step-scroll));
+}
+.chapter {
+    margin-bottom: var(--chapter-gap);
+}
+.chapter:last-child {
+    margin-bottom: 0;
 }
 .motion .stage {
     position: sticky;
@@ -141,6 +147,18 @@ a {
     opacity: 0;
 }
 
+/* Animated mode stacks every role in one cell so only one is on screen */
+.job-deck {
+    display: grid;
+    gap: var(--space-5);
+}
+.motion .job-deck {
+    gap: 0;
+}
+.motion .job {
+    grid-area: 1 / 1;
+    align-self: start;
+}
 .job {
     padding-left: var(--space-3);
     border-left: var(--rule);
@@ -169,22 +187,59 @@ a {
     border-color: var(--color-accent);
 }
 
+/* Experience position dots; 24px targets around a small visible dot */
+.chapter:has(.job-deck) {
+    --step-scroll: var(--step-scroll-deck);
+}
+.dots {
+    display: flex;
+    gap: var(--space-1);
+}
+.dot {
+    display: grid;
+    place-items: center;
+    width: var(--space-5);
+    height: var(--space-5);
+    border: 0;
+    background: none;
+    cursor: pointer;
+    border-radius: var(--radius-full);
+}
+.dot::before {
+    content: '';
+    width: var(--dot-size);
+    height: var(--dot-size);
+    border-radius: var(--radius-full);
+    background: var(--color-line-strong);
+    transition:
+        width var(--dur-normal) var(--ease-out),
+        background-color var(--dur-normal);
+}
+.dot[aria-current] {
+    width: var(--space-6);
+}
+.dot[aria-current]::before {
+    width: var(--space-5);
+    background: var(--color-accent);
+}
+
 /* Portrait and bubble */
 .portrait-stage {
     position: fixed;
-    right: var(--safe-right);
-    bottom: 0;
+    right: calc(var(--portrait-inset-x) + var(--safe-right));
+    bottom: calc(var(--portrait-inset-y) + var(--safe-bottom));
     z-index: var(--z-base);
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: var(--space-3);
-    padding-right: var(--shell-gutter);
     pointer-events: none;
 }
 .portrait {
     width: var(--portrait-width);
     height: auto;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
 }
 .bubble {
     position: relative;

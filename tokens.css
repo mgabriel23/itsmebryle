@@ -174,10 +174,16 @@
     --measure: 60ch;
     --panel-width: 42rem;
     --rule: 2px solid var(--color-accent-line);
-    --reveal-distance: var(--space-7);
+    --reveal-distance: var(--space-8);
+    --step-scroll: 90dvh;
+    --step-scroll-deck: 140dvh;
+    --portrait-inset-x: var(--space-5);
+    --portrait-inset-y: var(--space-4);
+    --dot-size: var(--space-2);
+    --chapter-gap: 40dvh;
     --portrait-width: clamp(6.75rem, 22vw, 10.5rem);
     --stage-top: calc(var(--topbar-height) + var(--safe-top));
-    --stage-bottom: calc(13rem + var(--safe-bottom));
+    --stage-bottom: calc(14rem + var(--safe-bottom));
     --stage-end: 0rem;
 }
 
@@ -185,6 +191,8 @@
     :root {
         --portrait-width: clamp(10rem, 16vw, 14rem);
         --stage-bottom: var(--space-8);
-        --stage-end: 17rem;
+        --portrait-inset-x: clamp(var(--space-7), 6vw, var(--space-9));
+        --portrait-inset-y: var(--space-6);
+        --stage-end: calc(var(--portrait-width) + var(--portrait-inset-x));
     }
 }
