@@ -196,3 +196,35 @@
         --stage-end: calc(var(--portrait-width) + var(--portrait-inset-x));
     }
 }
+
+/* Themes: components read tokens only, so dark mode is an override here */
+:root {
+    --logo-size: clamp(3rem, 8vw, 4.5rem);
+    --dur-theme: 600ms;
+}
+
+:root[data-theme='dark'] {
+    color-scheme: dark;
+    --color-bg: #0b0d17;
+    --color-surface: #151827;
+    --color-ink: #f4f4f7;
+    --color-ink-soft: #c3c6d4;
+    --color-ink-faint: #969bb0;
+    --color-line: rgba(255, 255, 255, 0.1);
+    --color-line-strong: rgba(255, 255, 255, 0.24);
+    --color-accent: #93a7f0;
+}
+
+/* Phones and tablets: more air under the menu, less unused space above the portrait */
+@media (max-width: 899.98px) {
+    :root {
+        --stage-top: calc(var(--topbar-height) + var(--space-7) + var(--safe-top));
+        --stage-bottom: calc(10rem + var(--safe-bottom));
+    }
+}
+
+:root {
+    --font-quote: 'Newsreader', Georgia, serif;
+    --type-greeting: clamp(2rem, 8.5vw, 5rem);
+    --type-statement: clamp(1.5rem, 1rem + 2.6vw, 3rem);
+}

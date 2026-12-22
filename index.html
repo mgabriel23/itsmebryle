@@ -8,22 +8,42 @@
             name="description"
             content="Mark Bryan Gabriel, full-stack web developer based in Manila."
         />
+        <meta name="theme-color" content="#fafafa" />
+        <script src="./theme.js"></script>
         <title>Mark Bryan Gabriel | itsmebryle</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap"
             rel="stylesheet"
         />
         <link rel="stylesheet" href="./tokens.css" />
         <link rel="stylesheet" href="./style.css" />
         <script src="./script.js" defer></script>
+        <script src="./greeting.js" defer></script>
+        <script src="./scroll-control.js" defer></script>
     </head>
     <body>
         <header class="intro-phase" id="intro">
             <div class="intro">
                 <h1 class="brand-name" aria-label="itsmebryle">itsmebryle</h1>
-                <a class="scroll-indicator label" href="#background">
+                <button
+                    class="theme-toggle"
+                    type="button"
+                    data-theme-toggle
+                    aria-label="Switch theme"
+                >
+                    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4" />
+                        <path
+                            d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"
+                        />
+                    </svg>
+                </button>
+                <a class="scroll-indicator label" href="#hello">
                     <svg
                         viewBox="0 0 24 24"
                         width="22"
@@ -43,6 +63,18 @@
         </header>
 
         <main>
+            <section class="hello" id="hello" aria-labelledby="hello-title">
+                <h2 class="hello-title" id="hello-title">
+                    <span class="sr-only">Hello World, </span>
+                    <span class="hello-greeting" aria-hidden="true"
+                        ><span id="greetingWord" lang="ja">こんにちは世界,</span
+                        ><span class="caret"></span
+                    ></span>
+                    still my <span class="accent">favorite</span> line of code.
+                </h2>
+                <p class="hello-quote">Still figuring out how far “Hello World” can take you.</p>
+            </section>
+
             <section
                 class="chapter"
                 id="background"
@@ -83,33 +115,48 @@
                         <h2 class="title" id="experience-title">Where I've worked.</h2>
                         <div class="job-deck">
                             <article class="job" data-reveal>
-                                <p class="label">Aug 2024 – Jun 2026</p>
-                                <h3 class="subtitle">PHP SQL Developer</h3>
-                                <p class="meta accent">BPI/MS Insurance Corporation</p>
-                                <p class="body">
-                                    Engineered core PHP features, tuned SQL queries for reliability,
-                                    shipped internal React.js and Python automation microsites, and
-                                    managed AWS cloud releases.
-                                </p>
+                                <div class="logo" aria-hidden="true">
+                                    <span>BPI</span><img src="logos/bpi-ms.png" alt="" />
+                                </div>
+                                <div class="job-info">
+                                    <p class="label">Aug 2024 – Jun 2026</p>
+                                    <h3 class="subtitle">PHP SQL Developer</h3>
+                                    <p class="meta accent">BPI/MS Insurance Corporation</p>
+                                    <p class="body">
+                                        Engineered core PHP features, tuned SQL queries for
+                                        reliability, shipped internal React.js and Python automation
+                                        microsites, and managed AWS cloud releases.
+                                    </p>
+                                </div>
                             </article>
                             <article class="job" data-reveal>
-                                <p class="label">Jun 2024 – May 2026</p>
-                                <h3 class="subtitle">College IT Instructor</h3>
-                                <p class="meta accent">Global Reciprocal Colleges</p>
-                                <p class="body">
-                                    Taught BSIT web development, database management, and modern
-                                    tooling — guiding 120+ students through real-world projects.
-                                </p>
+                                <div class="logo" aria-hidden="true">
+                                    <span>GRC</span><img src="logos/grc.png" alt="" />
+                                </div>
+                                <div class="job-info">
+                                    <p class="label">Jun 2024 – May 2026</p>
+                                    <h3 class="subtitle">College IT Instructor</h3>
+                                    <p class="meta accent">Global Reciprocal Colleges</p>
+                                    <p class="body">
+                                        Taught BSIT web development, database management, and modern
+                                        tooling — guiding 120+ students through real-world projects.
+                                    </p>
+                                </div>
                             </article>
                             <article class="job" data-reveal>
-                                <p class="label">Jun 2019 – Apr 2024</p>
-                                <h3 class="subtitle">Jr. Software Programmer</h3>
-                                <p class="meta accent">Alliedbankers Insurance Corporation</p>
-                                <p class="body">
-                                    Maintained enterprise applications, automated repetitive
-                                    operational tasks, resolved production incidents, and modernized
-                                    legacy codebases.
-                                </p>
+                                <div class="logo" aria-hidden="true">
+                                    <span>AIC</span><img src="logos/alliedbankers.png" alt="" />
+                                </div>
+                                <div class="job-info">
+                                    <p class="label">Jun 2019 – Apr 2024</p>
+                                    <h3 class="subtitle">Jr. Software Programmer</h3>
+                                    <p class="meta accent">Alliedbankers Insurance Corporation</p>
+                                    <p class="body">
+                                        Maintained enterprise applications, automated repetitive
+                                        operational tasks, resolved production incidents, and
+                                        modernized legacy codebases.
+                                    </p>
+                                </div>
                             </article>
                         </div>
                     </div>

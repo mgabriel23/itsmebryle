@@ -37,8 +37,15 @@
     const STEP_MOVE = 0.55;
     const DECK_DELAY = 0.2;
     const DECK_MOVE = 0.75;
-    const DECK_DAMPING = 0.08;
+    const DECK_DAMPING = 0.18;
     const easeInOut = (t) => t * t * (3 - 2 * t);
+
+    // Initials stay as the fallback until a logo file is actually available.
+    document.querySelectorAll('.logo img').forEach((img) => {
+        const show = () => img.parentElement.classList.add('has-image');
+        if (img.complete && img.naturalWidth) show();
+        else img.addEventListener('load', show);
+    });
 
     const image = new Image();
     let tiles = [];
@@ -154,11 +161,11 @@
         items.forEach((item, i) => {
             const t = progress[i];
             if (isDeck) {
-                // A role leaves to the left exactly as the next arrives from the right.
+                // A role leaves upward as the next one rises from below.
                 const exit = progress[i + 1] ?? 0;
                 // Fade out before fading in, so two roles never overlap.
                 item.style.opacity = clamp(2 * t - 1) * clamp(1 - 2 * exit);
-                item.style.transform = `translateX(${(1 - t - exit) * 60}vw)`;
+                item.style.transform = `translateY(calc(var(--reveal-distance) * ${1 - t - exit}))`;
                 if (t === 0) return;
             } else {
                 item.style.opacity = t;

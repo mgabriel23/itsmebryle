@@ -125,6 +125,9 @@ a {
     flex-direction: column;
     gap: var(--space-4);
 }
+#experience .chapter-inner {
+    gap: var(--space-5);
+}
 
 /* Scroll-driven mode: the stage pins while its content reveals */
 .motion .chapter {
@@ -160,12 +163,47 @@ a {
     align-self: start;
 }
 .job {
-    padding-left: var(--space-3);
-    border-left: var(--rule);
+    display: grid;
+    grid-template-columns: var(--logo-size) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+    padding-block: var(--space-4);
 }
-.job .body,
-.job .meta {
-    line-height: var(--leading-snug);
+.job-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+.job-info .body {
+    margin-top: var(--space-3);
+}
+.logo {
+    display: grid;
+    place-items: center;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow: hidden;
+    font: 600 var(--type-label) var(--font-mono);
+    color: var(--color-accent);
+}
+.logo > * {
+    grid-area: 1 / 1;
+}
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: var(--space-2);
+}
+/* Real logos are usually drawn for white, in either theme */
+.logo.has-image {
+    background: #fff;
+}
+.logo.has-image span {
+    display: none;
 }
 .skills {
     display: grid;
@@ -246,11 +284,12 @@ a {
     max-width: min(var(--sidebar-width), calc(100vw - var(--space-6)));
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-lg) var(--radius-lg) var(--radius-xs) var(--radius-lg);
-    background: var(--brand-blue-700);
-    color: var(--color-on-accent);
+    background: var(--color-ink);
+    color: var(--color-bg);
     font-size: var(--type-meta);
+    font-weight: 600;
     line-height: var(--leading-snug);
-    box-shadow: var(--shadow-lg);
+    box-shadow: var(--shadow-md);
     opacity: 0;
     transform: translateY(var(--space-3)) scale(0.9);
     transform-origin: bottom right;
@@ -305,6 +344,9 @@ a {
 }
 
 @media (max-width: 520px) {
+    .job {
+        gap: var(--space-3);
+    }
     .skill {
         grid-template-columns: 1fr;
         gap: var(--space-1);
@@ -328,5 +370,187 @@ a {
     .bubble {
         transition: none;
         transform: none;
+    }
+    .theme-toggle,
+    .theme-toggle::before,
+    .theme-toggle svg {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Theme toggle and circular reveal */
+.theme-toggle {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--control-xl);
+    height: var(--control-xl);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-full);
+    background: linear-gradient(145deg, var(--color-surface), var(--color-bg));
+    box-shadow:
+        var(--shadow-md),
+        inset 0 1px 0 var(--color-line);
+    color: var(--color-accent);
+    cursor: pointer;
+    view-transition-name: theme-toggle;
+    animation: toggle-in var(--dur-slow) var(--ease-out) both;
+    transition:
+        translate var(--dur-normal) var(--ease-out),
+        scale var(--dur-quick) var(--ease-out),
+        box-shadow var(--dur-normal),
+        border-color var(--dur-normal);
+}
+/* Soft halo that fades in on hover and keyboard focus */
+.theme-toggle::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--space-2));
+    border-radius: inherit;
+    background: radial-gradient(circle, var(--color-accent-soft) 55%, transparent 72%);
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out);
+    pointer-events: none;
+}
+.theme-toggle:hover {
+    translate: 0 calc(-1 * var(--space-1));
+    border-color: var(--color-accent-line);
+    box-shadow: var(--shadow-lg);
+}
+.theme-toggle:hover::before,
+.theme-toggle:focus-visible::before {
+    opacity: 1;
+}
+.theme-toggle:focus-visible {
+    border-radius: var(--radius-full);
+}
+.theme-toggle:active {
+    scale: 0.94;
+}
+/* Both icons share one cell, so they can cross-fade while rotating */
+.theme-toggle svg {
+    grid-area: 1 / 1;
+    width: var(--icon-xl);
+    height: var(--icon-xl);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition:
+        opacity var(--dur-slow) var(--ease-out),
+        rotate var(--dur-theme) var(--ease-spring),
+        scale var(--dur-theme) var(--ease-spring);
+}
+.theme-toggle .icon-sun,
+[data-theme='dark'] .theme-toggle .icon-moon {
+    opacity: 0;
+    scale: 0.4;
+}
+.theme-toggle .icon-sun {
+    rotate: -90deg;
+}
+[data-theme='dark'] .theme-toggle .icon-moon {
+    rotate: 90deg;
+}
+[data-theme='dark'] .theme-toggle .icon-sun {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+}
+@keyframes toggle-in {
+    from {
+        opacity: 0;
+        transform: translateY(var(--space-3));
+    }
+}
+/* Keep the live button above the page reveal so its icon animation stays visible */
+::view-transition-old(theme-toggle) {
+    display: none;
+}
+::view-transition-new(theme-toggle) {
+    animation: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+    animation: theme-reveal var(--dur-theme) var(--ease-out);
+}
+@keyframes theme-reveal {
+    from {
+        clip-path: circle(0 at var(--theme-reveal-x) var(--theme-reveal-y));
+    }
+    to {
+        clip-path: circle(
+            var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y)
+        );
+    }
+}
+
+/* A missing logo file must not show the browser's broken-image icon */
+.logo img {
+    visibility: hidden;
+}
+.logo.has-image img {
+    visibility: visible;
+}
+
+/* Opening greeting */
+.hello {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--stage-top) var(--gutter) var(--stage-bottom);
+    text-align: center;
+}
+.hello-title {
+    font-size: var(--type-statement);
+    font-weight: 700;
+    line-height: var(--leading-snug);
+    letter-spacing: var(--tracking-tight);
+}
+.hello-greeting {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 1.4em;
+    font-size: var(--type-greeting);
+}
+.caret {
+    width: 0.06em;
+    height: 0.85em;
+    margin-left: 0.12em;
+    background: var(--color-accent);
+    opacity: 0.55;
+    animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+.hello-quote {
+    font: italic 400 var(--text-lg) / var(--leading-snug) var(--font-quote);
+    color: var(--color-ink-soft);
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+    .caret {
+        animation: none;
     }
 }
