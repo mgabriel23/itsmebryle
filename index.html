@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+        <title>itsmebryle</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./tokens.css" />
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <!-- ── Intro ───────────────────────────────────────────── -->
+        <section class="intro-phase" id="introPhase">
+            <div class="intro" id="intro">
+                <div class="intro-center">
+                    <h1 class="brand-name" data-text="itsmebryle" aria-label="itsmebryle">
+                        itsmebryle
+                    </h1>
+
+                    <div class="scroll-indicator" aria-hidden="true">
+                        <span class="scroll-text">see more</span>
+                        <span class="scroll-line"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── Story (fixed stage, scroll-driven) ──────────────── -->
+        <main class="story" id="story">
+            <div class="story-viewport" id="storyViewport">
+                <!-- 01 Background -->
+                <article class="panel" data-panel="0">
+                    <div class="panel-inner">
+                        <p class="panel-index">01 — Background</p>
+                        <h2 class="panel-title">
+                            Seven years between enterprise systems and the classroom.
+                        </h2>
+                        <p class="panel-text">
+                            I'm Mark Bryan Gabriel, a full-stack web developer based in Manila. I've
+                            spent seven years building and maintaining web applications across
+                            insurance and academic environments.
+                        </p>
+                        <p class="panel-text">
+                            With a BSIT foundation from Global Reciprocal Colleges, I work mostly in
+                            SQL, PHP, and JavaScript — deploying on AWS and teaching the same craft
+                            to 120+ students.
+                        </p>
+                        <p class="panel-note">
+                            Recognised with a Digital CX Award, BPI/MS Insurance Corporation — April
+                            2026.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 02 Experience -->
+                <article class="panel" data-panel="1">
+                    <div class="panel-inner">
+                        <p class="panel-index">02 — Experience</p>
+                        <h2 class="panel-title">Where the work happened.</h2>
+
+                        <ol class="work-list">
+                            <li class="work-item">
+                                <p class="work-period">Aug 2024 – Jun 2026</p>
+                                <p class="work-role">PHP SQL Developer</p>
+                                <p class="work-org">BPI/MS Insurance Corporation</p>
+                                <p class="work-desc">
+                                    Core PHP features, tuned SQL queries, React.js and Python
+                                    automation microsites, AWS releases.
+                                </p>
+                            </li>
+
+                            <li class="work-item">
+                                <p class="work-period">Jun 2024 – May 2026</p>
+                                <p class="work-role">College IT Instructor</p>
+                                <p class="work-org">Global Reciprocal Colleges</p>
+                                <p class="work-desc">
+                                    Taught BSIT web development and database management to 120+
+                                    students.
+                                </p>
+                            </li>
+
+                            <li class="work-item">
+                                <p class="work-period">Jun 2019 – Apr 2024</p>
+                                <p class="work-role">Jr. Software Programmer</p>
+                                <p class="work-org">Alliedbankers Insurance Corporation</p>
+                                <p class="work-desc">
+                                    Maintained enterprise apps, automated operations, resolved
+                                    production incidents.
+                                </p>
+                            </li>
+                        </ol>
+                    </div>
+                </article>
+
+                <!-- 03 Skills -->
+                <article class="panel" data-panel="2">
+                    <div class="panel-inner">
+                        <p class="panel-index">03 — Skills</p>
+                        <h2 class="panel-title">Tools I rely on in production.</h2>
+
+                        <dl class="skill-lines">
+                            <div class="skill-line">
+                                <dt>Languages</dt>
+                                <dd>JavaScript, PHP, Python, SQL, HTML5, CSS3</dd>
+                            </div>
+                            <div class="skill-line">
+                                <dt>Frontend</dt>
+                                <dd>React.js, Node.js, Bootstrap, jQuery, PWA</dd>
+                            </div>
+                            <div class="skill-line">
+                                <dt>Cloud &amp; DevOps</dt>
+                                <dd>AWS, Linux, Git</dd>
+                            </div>
+                            <div class="skill-line">
+                                <dt>Data &amp; Tools</dt>
+                                <dd>MySQL, PostgreSQL, Figma, Photoshop, Claude, ChatGPT</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </article>
+
+                <!-- 04 Selected work -->
+                <article class="panel" data-panel="3">
+                    <div class="panel-inner">
+                        <p class="panel-index">04 — Selected work</p>
+                        <h2 class="panel-title">Things I've shipped.</h2>
+
+                        <ol class="work-list">
+                            <li class="work-item">
+                                <p class="work-role">Internal automation microsites</p>
+                                <p class="work-desc">
+                                    React.js and Python tools that replaced manual operational work
+                                    for the insurance team.
+                                </p>
+                            </li>
+                            <li class="work-item">
+                                <p class="work-role">AWS release pipeline</p>
+                                <p class="work-desc">
+                                    Managing cloud deployments and rollouts for production PHP
+                                    applications.
+                                </p>
+                            </li>
+                            <li class="work-item">
+                                <p class="work-role">Web development curriculum</p>
+                                <p class="work-desc">
+                                    A practical BSIT course built around real projects — taken by
+                                    120+ students.
+                                </p>
+                            </li>
+                        </ol>
+                    </div>
+                </article>
+            </div>
+        </main>
+
+        <!-- ── Docked portrait ─────────────────────────────────── -->
+        <div class="portrait-stage" id="portraitStage">
+            <div class="anime-bubble" id="animeBubble" role="status" aria-live="polite">
+                Hello—since you already have a sense of who I am, feel free to explore my work next.
+            </div>
+            <canvas
+                id="tetrisPortrait"
+                class="tetris-portrait"
+                aria-label="Portrait of Bryle"
+            ></canvas>
+        </div>
+
+        <!-- ── Chapter nav ─────────────────────────────────────── -->
+        <nav class="story-nav" id="storyNav" aria-label="Chapters">
+            <button class="story-nav-item is-active" type="button">Background</button>
+            <button class="story-nav-item" type="button">Experience</button>
+            <button class="story-nav-item" type="button">Skills</button>
+            <button class="story-nav-item" type="button">Work</button>
+        </nav>
+
+        <script src="./script.js"></script>
+    </body>
+</html>
