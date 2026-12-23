@@ -37,7 +37,7 @@
             year: 2026,
             summary: 'A short description of resum.io is coming soon.',
             initials: 'R',
-            logo: 'assets/img/logos/resumio.png',
+            logo: 'assets/img/logos/resum.io.png',
             url: 'https://resum.io.mbgwebapp.com/',
         },
         {
@@ -45,7 +45,7 @@
             year: 2026,
             summary: 'A short description of 3290 is coming soon.',
             initials: '32',
-            logo: 'assets/img/logos/3290.png',
+            logo: 'assets/img/logos/3290.webp',
             url: 'https://3290.mbgwebapp.com/',
         },
     ];
