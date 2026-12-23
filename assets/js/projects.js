@@ -9,7 +9,8 @@
         {
             name: 'Sense',
             year: 2026,
-            summary: 'A short description of Sense is coming soon.',
+            summary:
+                'Chrome extension for side-by-side responsive previews across mobile, tablet, laptop, and desktop viewports, complete with screenshots and design-error checks.',
             initials: 'S',
             logo: 'assets/img/logos/sense.png',
             url: 'https://chromewebstore.google.com/detail/jfdgdlnpgfhdlkgficlfbfkcmpfnilke?utm_source=item-share-cb',
@@ -18,7 +19,8 @@
         {
             name: 'Humanity',
             year: 2026,
-            summary: 'A short description of Humanity is coming soon.',
+            summary:
+                'Kindness-first social web app designed to share everyday acts of goodwill and restore faith in people.',
             initials: 'H',
             logo: 'assets/img/logos/humanity.png',
             url: '',
@@ -27,7 +29,8 @@
         {
             name: 'YukoNa',
             year: 2026,
-            summary: 'A short description of YukoNa is coming soon.',
+            summary:
+                'Career decision web app with a burnout tracker to help workers weigh staying vs. resigning, paired with a resume builder, mock interviews (technical, behavioral, situational), job platforms, and curated books and videos.',
             initials: 'Y',
             logo: 'assets/img/logos/yukona.png',
             url: 'https://yukona.mbgwebapp.com/',
@@ -35,7 +38,8 @@
         {
             name: 'resum.io',
             year: 2026,
-            summary: 'A short description of resum.io is coming soon.',
+            summary:
+                'Free ATS-friendly resume builder integrated with YukoNa to help job seekers prepare applications smoothly.',
             initials: 'R',
             logo: 'assets/img/logos/resum.io.png',
             url: 'https://resum.io.mbgwebapp.com/',
@@ -43,7 +47,8 @@
         {
             name: '3290',
             year: 2026,
-            summary: 'A short description of 3290 is coming soon.',
+            summary:
+                '2D space-shooter web game where you defend Earth against unidentified waves and bosses.',
             initials: '32',
             logo: 'assets/img/logos/3290.webp',
             url: 'https://3290.mbgwebapp.com/',
