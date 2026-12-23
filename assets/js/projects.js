@@ -135,6 +135,7 @@
         const total = items.length;
         const half = (arc.visible - 1) / 2;
         // Turns by the same angle and in the same direction as the buttons.
+        window.dispatchEvent(new CustomEvent('wheelrotate', { detail: offset }));
         if (ring) ring.style.rotate = `${-offset * arc.step}deg`;
         items.forEach((item, i) => {
             const raw = i - offset - half;
@@ -244,6 +245,8 @@
         const { top, bottom } = phone.getBoundingClientRect();
         const revealed = Number(phone.style.opacity || 1) >= SHOWN_OPACITY;
         const visible = revealed && bottom > 0 && top < window.innerHeight * 0.9;
+        // Each visit starts from the first element again.
+        if (!visible && menu.classList.contains('is-open')) offset = 0;
         if (visible) layout();
         menu.classList.toggle('is-open', visible);
         document.body.classList.toggle('projects-open', visible);

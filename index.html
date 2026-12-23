@@ -98,7 +98,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap"
             rel="stylesheet"
         />
         <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -106,6 +106,7 @@
         <script src="assets/js/script.js" defer></script>
         <script src="assets/js/greeting.js" defer></script>
         <script src="assets/js/scroll-control.js" defer></script>
+        <script src="assets/js/portrait-elements.js" defer></script>
         <script src="assets/js/projects.js" defer></script>
         <script src="assets/js/back-to-top.js" defer></script>
         <script src="assets/js/project-modal.js" defer></script>
@@ -492,6 +493,11 @@
         </main>
 
         <div class="portrait-stage">
+            <div class="portrait-elements" id="portraitElements" aria-hidden="true">
+                <img src="assets/img/fire.webp" alt="" data-element="fire" />
+                <img src="assets/img/water.webp" alt="" data-element="water" />
+                <img src="assets/img/lightning.webp" alt="" data-element="lightning" />
+            </div>
             <span class="portrait-ring" aria-hidden="true"></span>
             <p class="portrait-caption label" aria-hidden="true">
                 My projects<span class="swipe-hint">‹ swipe ›</span>
