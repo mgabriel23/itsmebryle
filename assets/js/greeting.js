@@ -1,4 +1,4 @@
-/* File: greeting.js */
+/* File: assets/js/greeting.js */
 (() => {
     'use strict';
 

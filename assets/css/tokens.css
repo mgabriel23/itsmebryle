@@ -1,4 +1,4 @@
-/* File: tokens.css */
+/* File: assets/css/tokens.css */
 /* =========================================================
    Design tokens — YukoNa / itsmebryle
    ---------------------------------------------------------
@@ -227,4 +227,10 @@
     --font-quote: 'Newsreader', Georgia, serif;
     --type-greeting: clamp(2rem, 8.5vw, 5rem);
     --type-statement: clamp(1.5rem, 1rem + 2.6vw, 3rem);
+}
+
+:root {
+    --portrait-open: calc(var(--portrait-width) * 0.78);
+    --caption-height: 2.75rem;
+    --chip-icon: var(--icon-lg);
 }

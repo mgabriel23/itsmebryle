@@ -9,7 +9,7 @@
             content="Mark Bryan Gabriel, full-stack web developer based in Manila."
         />
         <meta name="theme-color" content="#fafafa" />
-        <script src="./theme.js"></script>
+        <script src="assets/js/theme.js"></script>
         <title>Mark Bryan Gabriel | itsmebryle</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,13 +17,13 @@
             href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="./tokens.css" />
-        <link rel="stylesheet" href="./style.css" />
-        <script src="./script.js" defer></script>
-        <script src="./greeting.js" defer></script>
-        <script src="./scroll-control.js" defer></script>
-        <script src="./projects.js" defer></script>
-        <script src="./back-to-top.js" defer></script>
+        <link rel="stylesheet" href="assets/css/tokens.css" />
+        <link rel="stylesheet" href="assets/css/style.css" />
+        <script src="assets/js/script.js" defer></script>
+        <script src="assets/js/greeting.js" defer></script>
+        <script src="assets/js/scroll-control.js" defer></script>
+        <script src="assets/js/projects.js" defer></script>
+        <script src="assets/js/back-to-top.js" defer></script>
     </head>
     <body>
         <header class="intro-phase" id="intro">
@@ -118,7 +118,7 @@
                         <div class="job-deck">
                             <article class="job" data-reveal>
                                 <div class="logo" aria-hidden="true">
-                                    <span>BPI</span><img src="logos/bpims.png" alt="" />
+                                    <span>BPI</span><img src="assets/img/logos/bpi-ms.png" alt="" />
                                 </div>
                                 <div class="job-info">
                                     <p class="label">Aug 2024 – Jun 2026</p>
@@ -133,7 +133,7 @@
                             </article>
                             <article class="job" data-reveal>
                                 <div class="logo" aria-hidden="true">
-                                    <span>GRC</span><img src="logos/grc.jpg" alt="" />
+                                    <span>GRC</span><img src="assets/img/logos/grc.png" alt="" />
                                 </div>
                                 <div class="job-info">
                                     <p class="label">Jun 2024 – May 2026</p>
@@ -147,7 +147,8 @@
                             </article>
                             <article class="job" data-reveal>
                                 <div class="logo" aria-hidden="true">
-                                    <span>AIC</span><img src="logos/abic.png" alt="" />
+                                    <span>AIC</span
+                                    ><img src="assets/img/logos/alliedbankers.png" alt="" />
                                 </div>
                                 <div class="job-info">
                                     <p class="label">Jun 2019 – Apr 2024</p>
@@ -175,26 +176,181 @@
                     <div class="chapter-inner">
                         <p class="label accent">03 — Skills</p>
                         <h2 class="title" id="skills-title">Tools I rely on in production.</h2>
-                        <dl class="skills">
+                        <div class="skills">
                             <div class="skill" data-reveal>
-                                <dt class="label">Languages</dt>
-                                <dd class="body">JavaScript, PHP, Python, SQL, HTML5, CSS3</dd>
+                                <h3 class="label">Frontend</h3>
+                                <ul class="chips">
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/html5/html5-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >HTML5
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/css3/css3-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >CSS3
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >JavaScript
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/react/react-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >React
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/bootstrap/bootstrap-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >Bootstrap
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/jquery/jquery-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >jQuery
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true">PW</span>PWA
+                                    </li>
+                                </ul>
                             </div>
                             <div class="skill" data-reveal>
-                                <dt class="label">Frontend</dt>
-                                <dd class="body">React.js, Node.js, Bootstrap, jQuery, PWA</dd>
+                                <h3 class="label">Backend &amp; data</h3>
+                                <ul class="chips">
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/php/php-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >PHP
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/python/python-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >Python
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/nodejs/nodejs-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >Node.js
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/mysql/mysql-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >MySQL
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/postgresql/postgresql-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >PostgreSQL
+                                    </li>
+                                </ul>
                             </div>
                             <div class="skill" data-reveal>
-                                <dt class="label">Cloud &amp; DevOps</dt>
-                                <dd class="body">AWS, Linux, Git</dd>
+                                <h3 class="label">Cloud &amp; workflow</h3>
+                                <ul class="chips">
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >AWS
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/linux/linux-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >Linux
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/git/git-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >Git
+                                    </li>
+                                </ul>
                             </div>
                             <div class="skill" data-reveal>
-                                <dt class="label">Data &amp; Tools</dt>
-                                <dd class="body">
-                                    MySQL, PostgreSQL, Figma, Photoshop, Claude, ChatGPT
-                                </dd>
+                                <h3 class="label">Design &amp; AI</h3>
+                                <ul class="chips">
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/figma/figma-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >Figma
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true"
+                                            ><img
+                                                src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/photoshop/photoshop-original.svg"
+                                                alt=""
+                                                width="20"
+                                                height="20" /></span
+                                        >Photoshop
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true">Cl</span>Claude
+                                    </li>
+                                    <li class="chip">
+                                        <span class="chip-icon" aria-hidden="true">GP</span>ChatGPT
+                                    </li>
+                                </ul>
                             </div>
-                        </dl>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -229,6 +385,9 @@
         </main>
 
         <div class="portrait-stage">
+            <p class="portrait-caption label" aria-hidden="true">
+                My projects<span class="swipe-hint">‹ swipe ›</span>
+            </p>
             <p class="bubble" id="bubble" role="status"></p>
             <canvas
                 class="portrait"

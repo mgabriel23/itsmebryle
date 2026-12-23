@@ -1,4 +1,4 @@
-/* File: style.css */
+/* File: assets/css/style.css */
 *,
 *::before,
 *::after {
@@ -711,5 +711,171 @@ html {
         overflow: hidden;
         clip-path: inset(50%);
         white-space: nowrap;
+    }
+}
+
+/* Experience: details first, company logo on the right */
+.job {
+    grid-template-columns: minmax(0, 1fr) var(--logo-size);
+}
+.job .logo {
+    grid-column: 2;
+    grid-row: 1;
+}
+.job .job-info {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Skills as grouped icon chips */
+.skills {
+    gap: var(--space-5);
+}
+.skill {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+}
+.chip {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-xs);
+    font-size: var(--type-meta);
+    font-weight: 600;
+}
+/* White tile keeps dark brand marks readable in dark mode */
+.chip-icon {
+    display: grid;
+    place-items: center;
+    width: var(--space-6);
+    height: var(--space-6);
+    border-radius: var(--radius-full);
+    background: #fff;
+    color: var(--brand-blue-500);
+    font: 600 var(--type-label) var(--font-mono);
+}
+.chip-icon img {
+    width: var(--chip-icon);
+    height: var(--chip-icon);
+}
+
+/* Premium project buttons: gradient ring */
+.project-badge {
+    padding: var(--space-1);
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+        linear-gradient(
+                135deg,
+                var(--brand-blue-400),
+                var(--color-accent-line) 50%,
+                var(--brand-blue-400)
+            )
+            border-box;
+    box-shadow: var(--shadow-lg);
+}
+.project-badge img {
+    border-radius: var(--radius-full);
+}
+a.project:hover .project-badge,
+a.project:focus-visible .project-badge {
+    box-shadow:
+        var(--shadow-lg),
+        0 0 0 var(--space-1) var(--color-accent-soft);
+}
+
+/* Portrait becomes a ringed circle while projects are open */
+.portrait {
+    object-fit: cover;
+    object-position: top;
+    height: calc(var(--portrait-width) * var(--portrait-ratio, 1.25));
+    border: 2px solid transparent;
+    border-radius: 0;
+    transition:
+        width var(--dur-slow) var(--ease-out),
+        height var(--dur-slow) var(--ease-out),
+        border-radius var(--dur-slow),
+        border-color var(--dur-slow),
+        margin var(--dur-slow) var(--ease-out);
+}
+.projects-open .portrait {
+    width: var(--portrait-open);
+    height: var(--portrait-open);
+    margin-bottom: calc(var(--caption-height) + var(--space-3));
+    border-color: var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-lg);
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+.portrait-caption {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--portrait-open);
+    height: var(--caption-height);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    white-space: nowrap;
+    color: var(--color-ink);
+    opacity: 0;
+    transition: opacity var(--dur-slow);
+}
+.projects-open .portrait-caption {
+    opacity: 1;
+}
+.swipe-hint {
+    color: var(--color-ink-faint);
+    animation: nudge 1.8s var(--ease-out) infinite;
+}
+@keyframes nudge {
+    35% {
+        transform: translateX(calc(-1 * var(--space-2)));
+    }
+    70% {
+        transform: translateX(var(--space-2));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .portrait,
+    .portrait-caption {
+        transition: none;
+    }
+    .swipe-hint {
+        animation: none;
+    }
+}
+
+/* Swipes and drags must never highlight interface text; contact details stay copyable */
+.story-nav,
+.portrait-stage,
+.project-menu,
+.to-top {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+.portrait-stage {
+    transition: translate var(--dur-slow) var(--ease-out);
+}
+.projects-open .portrait-stage {
+    translate: calc(-1 * var(--projects-shift, 0px)) 0;
+}
+@media (prefers-reduced-motion: reduce) {
+    .portrait-stage {
+        transition: none;
     }
 }

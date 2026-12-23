@@ -1,4 +1,4 @@
-/* File: back-to-top.js */
+/* File: assets/js/back-to-top.js */
 (() => {
     'use strict';
 

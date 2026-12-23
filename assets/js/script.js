@@ -1,8 +1,8 @@
-/* File: script.js */
+/* File: assets/js/script.js */
 (() => {
     'use strict';
 
-    const PORTRAIT_SRC = 'bryle.webp';
+    const PORTRAIT_SRC = 'assets/img/bryle.webp';
     const PORTRAIT_WIDTH = 600;
     const COLS = 10;
     const ROWS = 14;
@@ -261,6 +261,7 @@
         canvas.width = PORTRAIT_WIDTH;
         canvas.height = Math.round(PORTRAIT_WIDTH * (image.naturalHeight / image.naturalWidth));
         buildTiles();
+        canvas.style.setProperty('--portrait-ratio', canvas.height / canvas.width);
         requestRender();
     });
     image.addEventListener('error', () => {

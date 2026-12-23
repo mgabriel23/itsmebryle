@@ -1,4 +1,4 @@
-/* File: theme.js
+/* File: assets/js/theme.js
    Loaded in <head> without defer, so the saved theme applies before first paint. */
 (() => {
     'use strict';

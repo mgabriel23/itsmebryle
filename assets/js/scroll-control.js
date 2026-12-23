@@ -1,4 +1,4 @@
-/* File: scroll-control.js
+/* File: assets/js/scroll-control.js
    One wheel or swipe gesture advances exactly one step, whatever its force.
    Keyboard, scrollbar, nav links and pinch zoom keep their native behaviour. */
 (() => {

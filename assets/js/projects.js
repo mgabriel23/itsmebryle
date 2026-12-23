@@ -1,4 +1,4 @@
-/* File: projects.js */
+/* File: assets/js/projects.js */
 (() => {
     'use strict';
 
@@ -6,19 +6,25 @@
        logo: image path. Initials show until the file exists.
        url:  public https link. Leave empty to show the button as not yet linked. */
     const PROJECTS = [
-        { name: 'Sense', initials: 'S', logo: 'logos/sense.png', url: '' },
-        { name: 'Humanity', initials: 'H', logo: 'logos/humanity.png', url: '' },
-        { name: 'YukoNa', initials: 'Y', logo: 'logos/yukona.png', url: '' },
-        { name: '3290', initials: '32', logo: 'logos/3290.webp', url: '' },
-        { name: 'resum.io', initials: 'R', logo: 'logos/resum.io.png', url: '' },
+        { name: 'Sense', initials: 'S', logo: 'assets/img/logos/sense.png', url: '' },
+        { name: 'Humanity', initials: 'H', logo: 'assets/img/logos/humanity.png', url: '' },
+        { name: 'Humanity', initials: 'H', logo: 'assets/img/logos/humanity.png', url: '' },
+        { name: 'YukoNa', initials: 'Y', logo: 'assets/img/logos/yukona.png', url: '' },
+        { name: '3290', initials: '32', logo: 'assets/img/logos/3290.png', url: '' },
+        {
+            name: 'resum.io',
+            initials: 'R',
+            logo: 'assets/img/logos/resumio.png',
+            url: 'https://resume.itsmebryle.com',
+        },
     ];
 
     const MAX_VISIBLE = 4;
+    const PHOTO_GAP_PX = 12;
     const DRAG_THRESHOLD_PX = 8;
     const SNAP_MS = 300;
-    const MAX_STEP_DEG = 45;
-    const MIN_END_DEG = 40;
-    const GAP_PX = 16;
+    const MAX_STEP_DEG = 60;
+    const GAP_PX = 10;
     const SHOWN_OPACITY = 0.9;
     const STAGGER_MS = 70;
 
@@ -58,6 +64,7 @@
     const items = PROJECTS.map(createButton);
     menu.querySelector('ul').append(...items);
 
+    const caption = document.querySelector('.portrait-caption');
     const zone = document.createElement('div');
     zone.className = 'project-zone';
     menu.prepend(zone);
@@ -88,20 +95,27 @@
     }
 
     function layout() {
-        const box = portrait.getBoundingClientRect();
-        const x = box.left + box.width / 2;
+        // Offsets ignore the slide and shrink transitions, so this is the final spot.
+        const stage = portrait.parentElement;
+        const diameter = caption.offsetWidth;
         const size = items[0]?.querySelector('.project-badge').offsetWidth ?? 0;
         if (!size) return;
-        const radius = box.width / 2 + size;
-        const spaceRight = document.documentElement.clientWidth - x - size / 2 - GAP_PX / 2;
-        const cosine = Math.min(1, Math.max(-1, spaceRight / radius));
-        const end = Math.max(MIN_END_DEG, (Math.acos(cosine) * 180) / Math.PI);
-        const span = 180 - end;
+        const radius = diameter / 2 + size * 0.75 + GAP_PX;
+
+        // Slide the photo left just far enough for an even half circle around it.
+        const restingX = stage.offsetLeft + stage.offsetWidth - diameter / 2;
+        const widest = document.documentElement.clientWidth - radius - size / 2 - GAP_PX;
+        const x = Math.min(restingX, widest);
+        stage.style.setProperty('--projects-shift', `${restingX - x}px`);
+
+        const bottom = stage.offsetTop + stage.offsetHeight;
+        const centerY = bottom - caption.offsetHeight - PHOTO_GAP_PX - diameter / 2;
+        const span = 180;
         const fits = Math.floor((radius * span * Math.PI) / 180 / (size + GAP_PX)) + 1;
         const visible = Math.min(fits, MAX_VISIBLE, items.length);
         const step = visible > 1 ? Math.min(MAX_STEP_DEG, span / (visible - 1)) : 0;
 
-        arc = { x, y: box.top + box.height * 0.45, radius, visible, step, middle: (180 + end) / 2 };
+        arc = { x, y: centerY, radius, visible, step, middle: 90 };
         Object.assign(zone.style, {
             left: `${x - radius - size}px`,
             top: `${arc.y - radius - size}px`,
@@ -155,6 +169,8 @@
         true
     );
     menu.addEventListener('dragstart', (event) => event.preventDefault());
+    // Stops a mouse drag on the wheel from selecting the text it passes over.
+    menu.addEventListener('mousedown', (event) => event.preventDefault());
     menu.addEventListener('keydown', ({ key }) => {
         if (key === 'ArrowLeft') rotateTo(Math.round(offset) - 1);
         if (key === 'ArrowRight') rotateTo(Math.round(offset) + 1);
