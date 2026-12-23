@@ -107,6 +107,7 @@
     menu.querySelector('ul').append(...items);
 
     const caption = document.querySelector('.portrait-caption');
+    const ring = document.querySelector('.portrait-ring');
     const zone = document.createElement('div');
     zone.className = 'project-zone';
     menu.prepend(zone);
@@ -124,6 +125,8 @@
         if (!arc) return;
         const total = items.length;
         const half = (arc.visible - 1) / 2;
+        // Turns by the same angle and in the same direction as the buttons.
+        if (ring) ring.style.rotate = `${-offset * arc.step}deg`;
         items.forEach((item, i) => {
             const raw = i - offset - half;
             const rel = raw - total * Math.floor((raw + total / 2) / total);

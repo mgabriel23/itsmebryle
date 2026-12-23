@@ -996,3 +996,48 @@ html {
 html {
     scrollbar-gutter: stable;
 }
+
+/* Rotating portrait border: a separate ring, so the photo itself never turns */
+.projects-open .portrait {
+    border-color: transparent;
+}
+.portrait-ring {
+    --ring-width: var(--space-1);
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--caption-height) + var(--space-3));
+    z-index: var(--z-base);
+    width: var(--portrait-open);
+    height: var(--portrait-open);
+    border-radius: var(--radius-full);
+    /* Uneven colours make the rotation visible */
+    background: conic-gradient(
+        var(--color-accent),
+        var(--brand-blue-400) 25%,
+        var(--color-accent-soft) 45%,
+        var(--color-accent) 55%,
+        var(--brand-blue-400) 75%,
+        var(--color-accent-soft) 92%,
+        var(--color-accent)
+    );
+    -webkit-mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--ring-width)),
+        #000 calc(100% - var(--ring-width) + 0.5px)
+    );
+    mask: radial-gradient(
+        farthest-side,
+        transparent calc(100% - var(--ring-width)),
+        #000 calc(100% - var(--ring-width) + 0.5px)
+    );
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out);
+}
+.projects-open .portrait-ring {
+    opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+    .portrait-ring {
+        transition: none;
+    }
+}

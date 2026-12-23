@@ -6,7 +6,7 @@
     const PORTRAIT_WIDTH = 600;
     const COLS = 10;
     const ROWS = 14;
-    const GREETING = 'Hello!';
+    const GREETING = 'itsmebryle';
     const BUBBLE_DURATION_MS = 3000;
 
     const root = document.documentElement;
