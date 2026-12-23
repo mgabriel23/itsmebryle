@@ -64,6 +64,10 @@
     const SHOWN_OPACITY = 0.9;
     const STAGGER_MS = 70;
 
+    // The intro count follows the list, so adding a project updates both.
+    const count = document.getElementById('projectCount');
+    if (count) count.textContent = PROJECTS.length;
+
     const menu = document.getElementById('projectMenu');
     const portrait = document.getElementById('portrait');
     if (!menu || !portrait) return;

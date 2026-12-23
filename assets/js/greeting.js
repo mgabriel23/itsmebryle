@@ -3,11 +3,8 @@
     'use strict';
 
     const GREETINGS = [
-        { lang: 'ja', text: 'こんにちは世界,' },
         { lang: 'en', text: 'Hello World,' },
-        { lang: 'zh-Hans', text: '你好世界,' },
-        { lang: 'fil', text: 'Kumusta Mundo,' },
-        { lang: 'ko', text: '안녕, 세상,' },
+        { lang: 'ja', text: 'こんにちは世界,' },
         { lang: 'es', text: 'Hola Mundo,' },
         { lang: 'fr', text: 'Bonjour le Monde,' },
     ];

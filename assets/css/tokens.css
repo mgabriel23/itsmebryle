@@ -234,3 +234,7 @@
     --caption-height: 2.75rem;
     --chip-icon: var(--icon-lg);
 }
+
+:root {
+    --type-stat: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+}

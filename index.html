@@ -4,17 +4,101 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <meta
-            name="description"
-            content="Mark Bryan Gabriel, full-stack web developer based in Manila."
-        />
         <meta name="theme-color" content="#fafafa" />
         <script src="assets/js/theme.js"></script>
-        <title>Mark Bryan Gabriel | itsmebryle</title>
+        <title>Mark Bryan Gabriel | Full-Stack Web Developer in Manila</title>
+        <meta
+            name="description"
+            content="Portfolio of Mark Bryan Gabriel (itsmebryle), a full-stack web developer in Manila, Philippines with 7 years of experience in PHP, JavaScript, React and AWS."
+        />
+        <meta name="author" content="Mark Bryan Gabriel" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <link rel="canonical" href="https://itsmebryle.com/" />
+        <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+        <meta property="og:type" content="profile" />
+        <meta property="og:site_name" content="itsmebryle" />
+        <meta
+            property="og:title"
+            content="Mark Bryan Gabriel | Full-Stack Web Developer in Manila"
+        />
+        <meta
+            property="og:description"
+            content="Portfolio of Mark Bryan Gabriel (itsmebryle), a full-stack web developer in Manila, Philippines with 7 years of experience in PHP, JavaScript, React and AWS."
+        />
+        <meta property="og:url" content="https://itsmebryle.com/" />
+        <meta property="og:image" content="https://itsmebryle.com/assets/img/og-image.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Mark Bryan Gabriel, full-stack web developer" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "ProfilePage",
+                        "@id": "https://itsmebryle.com/",
+                        "url": "https://itsmebryle.com/",
+                        "name": "Mark Bryan Gabriel | Full-Stack Web Developer in Manila",
+                        "mainEntity": { "@id": "https://itsmebryle.com/#person" }
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://itsmebryle.com/#person",
+                        "name": "Mark Bryan Gabriel",
+                        "alternateName": "itsmebryle",
+                        "url": "https://itsmebryle.com/",
+                        "jobTitle": "Full-Stack Web Developer",
+                        "address": {
+                            "@type": "PostalAddress",
+                            "addressLocality": "Manila",
+                            "addressCountry": "PH"
+                        },
+                        "alumniOf": {
+                            "@type": "CollegeOrUniversity",
+                            "name": "Global Reciprocal Colleges"
+                        },
+                        "knowsAbout": [
+                            "PHP",
+                            "JavaScript",
+                            "React",
+                            "Node.js",
+                            "Python",
+                            "MySQL",
+                            "AWS"
+                        ]
+                    },
+                    {
+                        "@type": "CreativeWork",
+                        "name": "Sense",
+                        "url": "https://chromewebstore.google.com/detail/jfdgdlnpgfhdlkgficlfbfkcmpfnilke",
+                        "creator": { "@id": "https://itsmebryle.com/#person" }
+                    },
+                    {
+                        "@type": "CreativeWork",
+                        "name": "YukoNa",
+                        "url": "https://yukona.mbgwebapp.com/",
+                        "creator": { "@id": "https://itsmebryle.com/#person" }
+                    },
+                    {
+                        "@type": "CreativeWork",
+                        "name": "resum.io",
+                        "url": "https://resum.io.mbgwebapp.com/",
+                        "creator": { "@id": "https://itsmebryle.com/#person" }
+                    },
+                    {
+                        "@type": "CreativeWork",
+                        "name": "3290",
+                        "url": "https://3290.mbgwebapp.com/",
+                        "creator": { "@id": "https://itsmebryle.com/#person" }
+                    }
+                ]
+            }
+        </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap"
+            href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Newsreader:ital,wght@1,400&display=swap"
             rel="stylesheet"
         />
         <link rel="stylesheet" href="assets/css/tokens.css" />
@@ -30,6 +114,21 @@
         <header class="intro-phase" id="intro">
             <div class="intro">
                 <h1 class="brand-name" aria-label="itsmebryle">itsmebryle</h1>
+                <ul class="intro-facts">
+                    <li class="stat">
+                        <span class="stat-value"
+                            ><span class="stat-part" id="projectCount">5</span></span
+                        >
+                        <span class="label">Projects</span>
+                    </li>
+                    <li class="stat">
+                        <span class="stat-value"
+                            ><span class="stat-part">7</span>
+                            <span class="stat-part stat-unit">yrs</span></span
+                        >
+                        <span class="label">Experience</span>
+                    </li>
+                </ul>
                 <button
                     class="theme-toggle"
                     type="button"
@@ -87,12 +186,13 @@
                 <div class="stage">
                     <div class="chapter-inner">
                         <p class="label accent">01 — Background</p>
-                        <h2 class="title" id="background-title">Hello — I'm Mark Bryan Gabriel.</h2>
+                        <h2 class="title" id="background-title">
+                            こんにちは — I'm Mark Bryan Gabriel.
+                        </h2>
                         <p class="body" data-reveal>
-                            A full-stack web developer based in Manila. For seven years, I've built
-                            and maintained web applications in the insurance and academic sectors. I
-                            turn manual, repetitive work into simple tools, and build responsive
-                            websites that are easy to use.
+                            For seven years, I've built and maintained web applications in the
+                            insurance and academic sectors. I turn manual, repetitive work into
+                            simple tools, and build responsive websites that are easy to use.
                         </p>
                         <p class="body" data-reveal>
                             I work mainly with JavaScript, PHP and SQL, and deploy applications on

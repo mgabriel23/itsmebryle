@@ -6,7 +6,7 @@
     const PORTRAIT_WIDTH = 600;
     const COLS = 10;
     const ROWS = 14;
-    const GREETING = 'itsmebryle';
+    const GREETING = 'こんにちは、お元気ですか？';
     const BUBBLE_DURATION_MS = 3000;
 
     const root = document.documentElement;
@@ -66,22 +66,37 @@
         bubbleTimer = setTimeout(() => bubble.classList.remove('is-visible'), BUBBLE_DURATION_MS);
     }
 
-    function decodeBrand() {
-        const target = brand.textContent.trim();
-        const chars = 'abcdefghijklmnopqrstuvwxyz0123456789_';
+    // Scrambles an element's text, then settles it letter by letter from the left.
+    function decode(element, onDone) {
+        const target = element.textContent.trim();
+        const length = [...target].length;
+        const letters = 'abcdefghijklmnopqrstuvwxyz';
+        const digits = '0123456789';
+        const pick = (pool) => pool[Math.floor(Math.random() * pool.length)];
+        // Digits scramble as digits and punctuation stays, so the width barely moves.
+        const scramble = (char) => {
+            if (/\d/.test(char)) return pick(digits);
+            return /[a-z]/i.test(char) ? pick(letters) : char;
+        };
+        // Short words take as long as the brand name, so all finish together.
+        const perTick = length / 30;
         let solved = 0;
         const timer = setInterval(() => {
-            brand.textContent = [...target]
-                .map((letter, i) =>
-                    i < solved ? letter : chars[Math.floor(Math.random() * chars.length)]
-                )
+            element.textContent = [...target]
+                .map((char, i) => (i < solved ? char : scramble(char)))
                 .join('');
-            if (solved >= target.length) {
+            if (solved >= length) {
                 clearInterval(timer);
-                indicator.classList.add('is-visible');
+                onDone?.();
             }
-            solved += 1 / 3;
+            solved += perTick;
         }, 40);
+    }
+
+    // Waits for every deferred script, so the project count is final before scrambling.
+    function decodeIntro() {
+        decode(brand, () => indicator.classList.add('is-visible'));
+        document.querySelectorAll('.stat-part, .stat .label').forEach((element) => decode(element));
     }
 
     // Bottom rows start first so the portrait builds upward; jitter avoids a rigid wipe.
@@ -246,7 +261,7 @@
         root.classList.add('motion');
         chapters.filter((chapter) => chapter.isDeck).forEach(buildDots);
         chapters.forEach(({ el, items }) => el.style.setProperty('--steps', items.length));
-        decodeBrand();
+        document.addEventListener('DOMContentLoaded', decodeIntro, { once: true });
 
         // Keyboard users must never focus an invisible link.
         document.querySelector('main').addEventListener('focusin', ({ target }) => {
