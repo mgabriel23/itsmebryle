@@ -616,14 +616,17 @@ a {
     font: 500 var(--type-label) var(--font-mono);
     color: var(--color-ink-soft);
 }
-a.project:hover .project-badge,
-a.project:focus-visible .project-badge {
+.project:not(.is-disabled):hover .project-badge,
+.project:not(.is-disabled):focus-visible .project-badge {
     translate: 0 calc(-1 * var(--space-1));
     box-shadow: var(--shadow-lg);
     border-color: var(--color-accent);
 }
-span.project {
-    opacity: 0.6;
+.project {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
 }
 .projects-open .bubble {
     visibility: hidden;
@@ -788,8 +791,8 @@ html {
 .project-badge img {
     border-radius: var(--radius-full);
 }
-a.project:hover .project-badge,
-a.project:focus-visible .project-badge {
+.project:not(.is-disabled):hover .project-badge,
+.project:not(.is-disabled):focus-visible .project-badge {
     box-shadow:
         var(--shadow-lg),
         0 0 0 var(--space-1) var(--color-accent-soft);
@@ -878,4 +881,118 @@ a.project:focus-visible .project-badge {
     .portrait-stage {
         transition: none;
     }
+}
+
+/* Temporarily unavailable project: visible but clearly inactive */
+.project.is-disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+.project.is-disabled .project-badge {
+    filter: grayscale(1);
+}
+
+/* Project modal: the dialog is a transparent full-screen layer around the card */
+.modal-open {
+    overflow: hidden;
+}
+.project-modal {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: var(--gutter);
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+}
+.project-modal[open] {
+    display: grid;
+    place-items: center;
+}
+.project-modal::backdrop {
+    background: color-mix(in srgb, var(--brand-blue-700) 55%, transparent);
+    backdrop-filter: blur(8px);
+    animation: fade-in var(--dur-slow) var(--ease-out);
+}
+.project-modal.is-closing::backdrop {
+    opacity: 0;
+    transition: opacity var(--dur-normal);
+}
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+.modal-card {
+    position: relative;
+    width: min(100%, 24rem);
+    max-height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-7) var(--space-6) var(--space-6);
+    text-align: center;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(180deg, var(--color-accent-soft), transparent 45%), var(--color-surface);
+    box-shadow: var(--shadow-lg);
+}
+.modal-logo {
+    display: grid;
+    place-items: center;
+    width: var(--space-9);
+    height: var(--space-9);
+    overflow: hidden;
+    padding: var(--space-1);
+    border: 2px solid var(--color-accent-line);
+    border-radius: var(--radius-full);
+    background: var(--color-surface);
+    color: var(--color-accent);
+    font-weight: 800;
+    box-shadow: var(--shadow-md);
+}
+.modal-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-full);
+}
+.modal-close {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: var(--control-md);
+    height: var(--control-md);
+    border: 0;
+    border-radius: var(--radius-full);
+    background: var(--color-accent-soft);
+    color: var(--color-ink);
+    font-size: var(--type-subtitle);
+    cursor: pointer;
+}
+.modal-visit {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--control-lg);
+    margin-top: var(--space-3);
+    padding-inline: var(--space-6);
+    border-radius: var(--radius-full);
+    background: var(--color-accent);
+    color: var(--color-bg);
+    font-size: var(--type-meta);
+    font-weight: 700;
+}
+.flyer {
+    position: fixed;
+    z-index: var(--z-modal);
+    pointer-events: none;
+}
+
+/* Keeps the scrollbar space while the modal locks scrolling, so the right-anchored wheel cannot shift */
+html {
+    scrollbar-gutter: stable;
 }

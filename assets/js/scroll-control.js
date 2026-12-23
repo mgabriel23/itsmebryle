@@ -86,7 +86,7 @@
     window.addEventListener(
         'wheel',
         (event) => {
-            if (event.ctrlKey || isZoomed()) return;
+            if (event.ctrlKey || isZoomed() || document.querySelector('dialog[open]')) return;
             event.preventDefault();
             if (Math.abs(event.deltaY) < MIN_WHEEL_DELTA) return;
             const isNewGesture = event.timeStamp - lastWheel > WHEEL_QUIET_MS;
@@ -100,7 +100,9 @@
         'touchstart',
         (event) => {
             touchStartY =
-                event.touches.length === 1 && !isZoomed() ? event.touches[0].clientY : null;
+                event.touches.length === 1 && !isZoomed() && !document.querySelector('dialog[open]')
+                    ? event.touches[0].clientY
+                    : null;
             touchStartX = event.touches[0]?.clientX ?? 0;
         },
         { passive: true }

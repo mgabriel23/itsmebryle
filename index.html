@@ -24,6 +24,7 @@
         <script src="assets/js/scroll-control.js" defer></script>
         <script src="assets/js/projects.js" defer></script>
         <script src="assets/js/back-to-top.js" defer></script>
+        <script src="assets/js/project-modal.js" defer></script>
     </head>
     <body>
         <header class="intro-phase" id="intro">
@@ -409,5 +410,16 @@
         <button class="to-top" id="toTop" type="button" aria-label="Back to top">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
         </button>
+
+        <dialog class="project-modal" id="projectModal" aria-labelledby="modalTitle">
+            <div class="modal-card">
+                <button class="modal-close" type="button" aria-label="Close">×</button>
+                <div class="modal-logo" aria-hidden="true"></div>
+                <h2 class="title" id="modalTitle"></h2>
+                <p class="label modal-year"></p>
+                <p class="body modal-summary"></p>
+                <a class="modal-visit" target="_blank" rel="noopener noreferrer">Visit project ↗</a>
+            </div>
+        </dialog>
     </body>
 </html>

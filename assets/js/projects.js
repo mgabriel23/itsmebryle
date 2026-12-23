@@ -6,16 +6,47 @@
        logo: image path. Initials show until the file exists.
        url:  public https link. Leave empty to show the button as not yet linked. */
     const PROJECTS = [
-        { name: 'Sense', initials: 'S', logo: 'assets/img/logos/sense.png', url: '' },
-        { name: 'Humanity', initials: 'H', logo: 'assets/img/logos/humanity.png', url: '' },
-        { name: 'Humanity', initials: 'H', logo: 'assets/img/logos/humanity.png', url: '' },
-        { name: 'YukoNa', initials: 'Y', logo: 'assets/img/logos/yukona.png', url: '' },
-        { name: '3290', initials: '32', logo: 'assets/img/logos/3290.png', url: '' },
+        {
+            name: 'Sense',
+            year: 2026,
+            summary: 'A short description of Sense is coming soon.',
+            initials: 'S',
+            logo: 'assets/img/logos/sense.png',
+            url: 'https://chromewebstore.google.com/detail/jfdgdlnpgfhdlkgficlfbfkcmpfnilke?utm_source=item-share-cb',
+        },
+        // Hosting is suspended: restore by adding the url and removing the note.
+        {
+            name: 'Humanity',
+            year: 2026,
+            summary: 'A short description of Humanity is coming soon.',
+            initials: 'H',
+            logo: 'assets/img/logos/humanity.png',
+            url: '',
+            note: 'Under maintenance',
+        },
+        {
+            name: 'YukoNa',
+            year: 2026,
+            summary: 'A short description of YukoNa is coming soon.',
+            initials: 'Y',
+            logo: 'assets/img/logos/yukona.png',
+            url: 'https://yukona.mbgwebapp.com/',
+        },
         {
             name: 'resum.io',
+            year: 2026,
+            summary: 'A short description of resum.io is coming soon.',
             initials: 'R',
             logo: 'assets/img/logos/resumio.png',
-            url: 'https://resume.itsmebryle.com',
+            url: 'https://resum.io.mbgwebapp.com/',
+        },
+        {
+            name: '3290',
+            year: 2026,
+            summary: 'A short description of 3290 is coming soon.',
+            initials: '32',
+            logo: 'assets/img/logos/3290.png',
+            url: 'https://3290.mbgwebapp.com/',
         },
     ];
 
@@ -33,14 +64,25 @@
     if (!menu || !portrait) return;
 
     function createButton(project, index) {
-        const linked = /^https:\/\//.test(project.url);
         const item = document.createElement('li');
-        const button = document.createElement(linked ? 'a' : 'span');
+        const button = document.createElement('button');
+        button.type = 'button';
         button.className = 'project';
-        if (linked) {
-            button.href = project.url;
-            button.target = '_blank';
-            button.rel = 'noopener noreferrer';
+        if (project.note) {
+            button.classList.add('is-disabled');
+            button.title = project.note;
+            button.setAttribute('aria-disabled', 'true');
+            button.setAttribute('aria-label', `${project.name}: ${project.note}`);
+        } else {
+            button.setAttribute('aria-haspopup', 'dialog');
+            button.addEventListener('click', (event) => {
+                // A swipe that ends on a button is not a click.
+                if (event.defaultPrevented) return;
+                const badge = button.querySelector('.project-badge');
+                window.dispatchEvent(
+                    new CustomEvent('projectopen', { detail: { project, badge } })
+                );
+            });
         }
         item.style.setProperty('--delay', `${index * STAGGER_MS}ms`);
 
@@ -177,7 +219,9 @@
     });
     menu.addEventListener('focusin', ({ target }) => {
         const index = items.findIndex((item) => item.contains(target));
-        if (index >= 0 && target.matches(':focus-visible')) rotateTo(index - 1);
+        // Focus returning from the modal must not move a logo that is already in view.
+        if (index >= 0 && target.style.opacity !== '1' && target.matches(':focus-visible'))
+            rotateTo(index - 1);
     });
 
     // Opens as soon as the last contact detail (the phone number) is on screen.
